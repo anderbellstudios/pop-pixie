@@ -7,10 +7,10 @@ public class DragUtils {
 
   public static Vector3 RestingPosition(Rigidbody2D rigidBody) {
     Vector3 position = rigidBody.transform.position;
-    Vector3 velocity = rigidBody.velocity;
+    Vector3 velocity = rigidBody.linearVelocity;
     Vector3 direction = velocity.normalized;
     float speed = velocity.magnitude;
-    float drag = rigidBody.drag;
+    float drag = rigidBody.linearDamping;
     Vector3 displacement = direction * MaxDisplacement(speed, drag);
     return position + displacement;
   }

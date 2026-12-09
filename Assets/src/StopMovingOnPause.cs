@@ -19,15 +19,15 @@ public class StopMovingOnPause : MonoBehaviour {
 
   void Update() {
     if (!StateManager.Playing && WasPlayingLastFrame) {
-      saveVelocity = rb.velocity;
+      saveVelocity = rb.linearVelocity;
       saveAngularVelocity = rb.angularVelocity;
 
-      rb.velocity = Vector2.zero;
+      rb.linearVelocity = Vector2.zero;
       rb.angularVelocity = 0f;
     }
 
     if (StateManager.Playing && !WasPlayingLastFrame) {
-      rb.velocity = saveVelocity;
+      rb.linearVelocity = saveVelocity;
       rb.angularVelocity = saveAngularVelocity;
       rb.WakeUp();
     }

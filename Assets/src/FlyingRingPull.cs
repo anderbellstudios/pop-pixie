@@ -13,7 +13,7 @@ public class FlyingRingPull : MonoBehaviour {
 
   void Start() {
     CameraScale = ComputeCameraScale();
-    rb.velocity = CameraScale * InitialSpeed * Random.insideUnitCircle.normalized;
+    rb.linearVelocity = CameraScale * InitialSpeed * Random.insideUnitCircle.normalized;
     Magnet = GameObject.Find("Flying Ring Pull Magnet");
   }
 
@@ -30,7 +30,7 @@ public class FlyingRingPull : MonoBehaviour {
       Destroy(gameObject);
     }
 
-    rb.velocity +=
+    rb.linearVelocity +=
       CameraScale
       * Acceleration
       * (1f / Mathf.Sqrt(heading.magnitude))

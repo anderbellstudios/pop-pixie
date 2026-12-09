@@ -33,7 +33,7 @@ public class BulletEmitter : MonoBehaviour {
     bulletData.Originator = gameObject;
     bulletData.CounterAttackSpeed = Speed();
     bulletData.GetDirection = () => dm.Direction;
-    bullet.GetComponent<Rigidbody2D>().velocity = Speed() * direction.normalized;
+    bullet.GetComponent<Rigidbody2D>().linearVelocity = Speed() * direction.normalized;
   }
 
   float Speed() {

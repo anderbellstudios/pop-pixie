@@ -27,7 +27,10 @@ public class MentoeHologramBombAttackAI : ARepeatedAttackAI {
 
     Rigidbody2D rb = bombGameObject.GetComponent<Rigidbody2D>();
 
-    rb.velocity = DragUtils.VelocityForDisplacement(displacement: toPlayer, drag: rb.drag);
+    rb.linearVelocity = DragUtils.VelocityForDisplacement(
+      displacement: toPlayer,
+      drag: rb.linearDamping
+    );
 
     BulletData bulletData = bombGameObject.GetComponent<BulletData>();
     bulletData.Originator = gameObject;

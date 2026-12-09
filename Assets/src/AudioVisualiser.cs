@@ -43,7 +43,7 @@ public class AudioVisualiser : MonoBehaviour {
       return;
     }
 
-    FFT.setParameterInt((int)FMOD.DSP_FFT.WINDOWTYPE, (int)FMOD.DSP_FFT_WINDOW.RECT);
+    FFT.setParameterInt((int)FMOD.DSP_FFT.WINDOW, (int)FMOD.DSP_FFT_WINDOW_TYPE.RECT);
     FFT.setParameterInt((int)FMOD.DSP_FFT.WINDOWSIZE, 64);
     FMODUnity.RuntimeManager.StudioSystem.flushCommands();
 

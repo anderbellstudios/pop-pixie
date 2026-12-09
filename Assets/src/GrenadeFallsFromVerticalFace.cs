@@ -24,7 +24,7 @@ public class GrenadeFallsFromVerticalFace : MonoBehaviour {
     }
 
     if (Falling) {
-      Rigidbody.velocity += Vector2.down * Gravity * Time.deltaTime;
+      Rigidbody.linearVelocity += Vector2.down * Gravity * Time.deltaTime;
     }
   }
 
@@ -36,7 +36,7 @@ public class GrenadeFallsFromVerticalFace : MonoBehaviour {
 
   private void StopFalling() {
     Falling = false;
-    Rigidbody.velocity = Vector3.zero;
+    Rigidbody.linearVelocity = Vector3.zero;
   }
 
   private bool WillLandOnVerticalFace => IsOnVerticalFace(RestingPosition);
