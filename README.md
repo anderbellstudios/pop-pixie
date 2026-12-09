@@ -70,7 +70,7 @@ Purchase from https://assetstore.unity.com/packages/vfx/shaders/fullscreen-camer
 
 Move from `/Assets/FronkonGames` to `/Assets/vendor/FronkonGames`
 
-#### FMOD for Unity (Asset Store, free)
+#### FMOD for Unity (2.03) (Asset Store, free)
 
 We use FMOD for all audio in Pop Pixie. Without it, the game will not compile and there will be no audio.
 

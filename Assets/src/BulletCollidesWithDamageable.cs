@@ -28,7 +28,7 @@ public class BulletCollidesWithDamageable : MonoBehaviour {
         Vector3 toOriginator = (
           BulletData.Originator.transform.position - transform.position
         ).normalized;
-        Rigidbody.velocity = BulletData.CounterAttackSpeed * toOriginator;
+        Rigidbody.linearVelocity = BulletData.CounterAttackSpeed * toOriginator;
         BulletData.Damage = BulletData.CounterAttackDamage;
         gameObject.layer = LayerMask.NameToLayer("PlayerBullet");
         SetIgnoreCollisionWithSelf(false);

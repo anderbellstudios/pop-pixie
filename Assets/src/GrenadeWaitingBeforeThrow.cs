@@ -36,6 +36,6 @@ public class GrenadeWaitingBeforeThrow : MonoBehaviour {
     FollowsPlayer.enabled = false;
     Collider.enabled = true;
     TrailRenderer.emitting = true;
-    Rigidbody.velocity = Speed * BulletData.GetDirection();
+    Rigidbody.linearVelocity = Speed * BulletData.GetDirection();
   }
 }

@@ -66,7 +66,7 @@ public class GrenadeExplodesAfterTime : MonoBehaviour {
     // Send grenade back to originator on counterattack
     if (isCounterAttack && BulletData.Originator) {
       Vector3 toOriginator = (BulletData.Originator.transform.position - transform.position);
-      Rigidbody.velocity = toOriginator * VelocityCoefficient;
+      Rigidbody.linearVelocity = toOriginator * VelocityCoefficient;
       DamagesEnemies = true;
       ExplodeStopwatch.Reset();
       return;

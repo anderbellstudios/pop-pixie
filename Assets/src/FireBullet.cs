@@ -43,7 +43,7 @@ public class FireBullet : MonoBehaviour {
     bulletData.GetDirection = getDirection;
     bulletData.IgnoreCollider = IgnoreCollider;
 
-    bullet.GetComponent<Rigidbody2D>().velocity = speed * direction.normalized;
+    bullet.GetComponent<Rigidbody2D>().linearVelocity = speed * direction.normalized;
 
     if (soundKey != "") {
       PlaySound.Play(soundKey);
