@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using MidiParser;
+using UnityEngine;
 
 public class RhythmGameSongParser {
   /**
@@ -25,14 +26,14 @@ public class RhythmGameSongParser {
   private float BeatsPerMinute = 120f;
   private Dictionary<int, MidiEvent> NoteOnEvents = new();
 
-  public static RhythmGameSong ParseMidi(string path) {
+  public static RhythmGameSongData ParseMidi(string path, int trackIndex) {
     MidiFile midi = new MidiFile(path);
 
-    if (midi.Tracks.Length != 1)
-      throw new System.Exception("MIDI file should have exactly one track");
+    if (midi.Tracks.Length <= trackIndex)
+      throw new System.Exception("MIDI file does not contain the requested track");
 
     RhythmGameSongParser parser = new(ticksPerBeat: midi.TicksPerQuarterNote);
-    midi.Tracks[0].MidiEvents.ForEach(parser.ParseMidiEvent);
+    midi.Tracks[trackIndex].MidiEvents.ForEach(parser.ParseMidiEvent);
     return parser.GetSong();
   }
 
@@ -96,5 +97,5 @@ public class RhythmGameSongParser {
 
   private float TicksToSeconds(float ticks) => ticks / TicksPerBeat * 60f / BeatsPerMinute;
 
-  private RhythmGameSong GetSong() => new() { BeatsPerMinute = BeatsPerMinute, Notes = Notes };
+  private RhythmGameSongData GetSong() => new() { BeatsPerMinute = BeatsPerMinute, Notes = Notes };
 }

@@ -1,18 +1,9 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using TMPro;
 using UnityEngine;
 
-public class RhythmGame : MonoBehaviour {
-  public FMODUnity.StudioEventEmitter MusicEventEmitter;
-  public FMODUnity.StudioEventEmitter MistakeSnapshot;
-  public PlaySound MistakeSound;
-  public RhythmGameNotesView NotesView;
-  public TMP_Text ScoreText;
-  public TMP_Text NoteGradeText;
-  public float MistakeSoundDebounce;
-  public float MistakeSnapshotDuration;
-
+public class RhythmGameSession {
   /**
    * Constants and scoring algorithm modified from the source code of Friday
    * Night Funkin' and used under the following license:
@@ -36,6 +27,13 @@ public class RhythmGame : MonoBehaviour {
     (MISS_THRESHOLD, "Pathetic"),
   };
 
+  private PlaySong PlaySong;
+  private FMODUnity.StudioEventEmitter MistakeSnapshot;
+  private PlaySound MistakeSound;
+  private RhythmGameSessionView View;
+  private float MistakeSoundDebounce;
+  private float MistakeSnapshotDuration;
+
   private LinearWindow<RhythmGameNote> PressableNotesWindow;
   private Dictionary<RhythmGameNoteType, RhythmGameNote> HeldNotes = new();
   private float Score = 0f;
@@ -45,15 +43,29 @@ public class RhythmGame : MonoBehaviour {
   private Stopwatch MistakeSoundDebounceStopwatch;
   private AsyncTimer.EnqueuedEvent ClearMistakeSnapshot;
 
-  void Start() {
-    RhythmGameSong song = RhythmGameSongParser.ParseMidi(
-      System.IO.Path.Combine(Application.streamingAssetsPath, "Rhythm Game Data", "Demo.mid")
-    );
+  public RhythmGameSession(
+    RhythmGameSong song,
+    RhythmGameSessionView view,
+    PlaySong playSong,
+    FMODUnity.StudioEventEmitter mistakeSnapshot,
+    PlaySound mistakeSound,
+    float mistakeSoundDebounce,
+    float mistakeSnapshotDuration
+  ) {
+    View = view;
+    PlaySong = playSong;
+    MistakeSnapshot = mistakeSnapshot;
+    MistakeSound = mistakeSound;
+    MistakeSoundDebounce = mistakeSoundDebounce;
+    MistakeSnapshotDuration = mistakeSnapshotDuration;
 
-    PressableNotesWindow = new(song.Notes, onExitWindow: MissedNote);
-    NotesView.Init(song, getTime: () => CurrentTime);
+    RhythmGameSongData songData = song.LoadData();
+    MusicEventEmitter.EventReference = song.SongEvent;
 
-    MaxPossibleScore = song
+    PressableNotesWindow = new(songData.Notes, onExitWindow: MissedNote);
+    NotesView.Init(songData, getTime: () => CurrentTime);
+
+    MaxPossibleScore = songData
       .Notes.Select(note => {
         int perfectHitScore = ScoreNoteHit(0f);
         int holdScore = (int)(note.Duration * HOLD_SCORE_PER_SECOND);
@@ -61,12 +73,12 @@ public class RhythmGame : MonoBehaviour {
       })
       .Sum();
 
-    Debug.Log("Max possible score: " + MaxPossibleScore.ToString());
-
     UpdateScore(0f);
+
+    PlaySong.Play();
   }
 
-  void Update() {
+  public void Update() {
     PressableNotesWindow.Update(note =>
       note.RelativeTime(CurrentTime) <= MISS_THRESHOLD
       && note.RelativeTime(CurrentTime, end: true) >= -MISS_THRESHOLD
@@ -102,6 +114,10 @@ public class RhythmGame : MonoBehaviour {
     if (WrappedInput.GetButtonUp("Rhythm Game Right")) {
       HandleButtonUp(RhythmGameNoteType.Right);
     }
+  }
+
+  public void Destroy() {
+    PlaySong.Stop();
   }
 
   private void HandleButtonDown(RhythmGameNoteType noteType) {
@@ -225,12 +241,12 @@ public class RhythmGame : MonoBehaviour {
 
   private void UpdateScore(float scoreChange) {
     Score = Mathf.Max(0f, Score + scoreChange);
-    int maxScoreDigits = Mathf.CeilToInt(Mathf.Log10((float)MaxPossibleScore));
-    ScoreText.text = Score.ToString().PadLeft(maxScoreDigits, '0');
+    int scoreDigits = Mathf.CeilToInt(Mathf.Log10((float)MaxPossibleScore));
+    View.UpdateScore((int)Score, scoreDigits);
   }
 
   private void ShowNoteGrade(string grade) {
-    NoteGradeText.text = grade;
+    View.ShowNoteGrade(grade);
   }
 
   /**
@@ -258,5 +274,7 @@ public class RhythmGame : MonoBehaviour {
     }
   }
 
+  private RhythmGameNotesView NotesView => View.NotesView;
+  private FMODUnity.StudioEventEmitter MusicEventEmitter => PlaySong.EventEmitter;
   private List<RhythmGameNote> PressableNotes => PressableNotesWindow.Current;
 }

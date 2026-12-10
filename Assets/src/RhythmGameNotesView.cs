@@ -21,7 +21,7 @@ public class RhythmGameNotesView : MonoBehaviour {
   private float DespawnY;
   private float NoteSpeed;
 
-  public void Init(RhythmGameSong song, Func<float> getTime) {
+  public void Init(RhythmGameSongData song, Func<float> getTime) {
     VisibleNotesWindow = new(song.Notes, onEnterWindow: SpawnNote, onExitWindow: DespawnNote);
     GetTime = getTime;
 
@@ -140,6 +140,6 @@ public class RhythmGameNotesView : MonoBehaviour {
   private CanvasFadeInOut FlashForNoteType(RhythmGameNoteType noteType) =>
     TargetForNoteType(noteType).GetComponentInChildren<CanvasFadeInOut>();
 
-  public List<RhythmGameNote> VisibleNotes => VisibleNotesWindow.Current;
+  private List<RhythmGameNote> VisibleNotes => VisibleNotesWindow.Current;
   private float CurrentTime => GetTime();
 }
