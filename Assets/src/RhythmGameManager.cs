@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class RhythmGameManager : MonoBehaviour {
   public RhythmGameSessionView TemplateSessionView;
+  public RhythmGameResultsView RhythmGameResultsView;
   public PlaySong PlaySong;
   public FMODUnity.StudioEventEmitter MistakeSnapshot;
   public PlaySound MistakeSound;
@@ -48,23 +49,32 @@ public class RhythmGameManager : MonoBehaviour {
       mistakeSoundDebounce: MistakeSoundDebounce,
       mistakeSnapshotDuration: MistakeSnapshotDuration,
       onRestart: RestartSong,
-      onQuit: QuitSong
+      onQuit: QuitSong,
+      onFinish: FinishSong
     );
   }
 
-  private void RestartSong() {
+  public void RestartSong() {
     StartSongSession(Song);
+  }
+
+  private void ReturnToMenu() {
+    MainMenu.Open();
   }
 
   private void QuitSong() {
     DestroySongSession();
-    MainMenu.Open();
+    ReturnToMenu();
+  }
+
+  private void FinishSong(RhythmGameResults results) {
+    DestroySongSession();
+    RhythmGameResultsView.Display(results);
   }
 
   private void DestroySongSession() {
     Session.Destroy();
     Session = null;
-    Song = null;
     Destroy(SessionView.gameObject);
   }
 

@@ -20,13 +20,19 @@ public class RhythmGameSession {
   private const float HOLD_SCORE_PER_SECOND = 250f;
   private const float DROP_SCORE_PER_SECOND = -125f;
 
-  private readonly (float, string)[] NOTE_GRADES = {
+  private static readonly (float Threshold, string Label)[] NOTE_GRADE_THRESHOLDS = {
     (0.012f, "Poppin'"),
     (0.045f, "Perfect"),
     (0.09f, "Pretty good"),
-    (0.135f, "Poor"),
-    (MISS_THRESHOLD, "Pathetic"),
+    (0.135f, "Passable"),
+    (MISS_THRESHOLD, "Poor"),
   };
+
+  public static string[] NOTE_GRADES =>
+    NOTE_GRADE_THRESHOLDS
+      .Select(entry => entry.Label)
+      .Concat(new string[] { "Missed", "Dropped" })
+      .ToArray();
 
   private PlaySong PlaySong;
   private FMODUnity.StudioEventEmitter MistakeSnapshot;
@@ -34,14 +40,15 @@ public class RhythmGameSession {
   private RhythmGameSessionView View;
   private float MistakeSoundDebounce;
   private float MistakeSnapshotDuration;
-  private Action OnRestart,
-    OnQuit;
+  private Action OnRestart;
+  private Action OnQuit;
+  private Action<RhythmGameResults> OnFinish;
 
   private ButtonPressHelper ButtonPressHelper = new MultipleButtonPressHelper();
   private LinearWindow<RhythmGameNote> PressableNotesWindow;
   private Dictionary<RhythmGameNoteType, RhythmGameNote> HeldNotes = new();
   private bool Paused = false;
-  private float Score = 0f;
+  private RhythmGameResults Results = new();
   private int MaxPossibleScore;
   private int FMODPreviousTimelinePositionMS = -1;
   private Stopwatch FMODTimelineLastUpdateStopwatch;
@@ -57,7 +64,8 @@ public class RhythmGameSession {
     float mistakeSoundDebounce,
     float mistakeSnapshotDuration,
     Action onRestart,
-    Action onQuit
+    Action onQuit,
+    Action<RhythmGameResults> onFinish
   ) {
     View = view;
     PlaySong = playSong;
@@ -67,6 +75,7 @@ public class RhythmGameSession {
     MistakeSnapshotDuration = mistakeSnapshotDuration;
     OnRestart = onRestart;
     OnQuit = onQuit;
+    OnFinish = onFinish;
 
     RhythmGameSongData songData = song.LoadData();
     MusicEventEmitter.EventReference = song.SongEvent;
@@ -133,6 +142,9 @@ public class RhythmGameSession {
     if (WrappedInput.GetButtonUp("Rhythm Game Right")) {
       HandleButtonUp(RhythmGameNoteType.Right);
     }
+
+    if (PlaySong.IsStopped)
+      OnFinish(Results);
   }
 
   public void Destroy() {
@@ -198,7 +210,7 @@ public class RhythmGameSession {
 
     float relativeTime = Mathf.Abs(note.RelativeTime(CurrentTime));
     UpdateScore(ScoreNoteHit(relativeTime));
-    ShowNoteGrade(GradeNoteHit(relativeTime));
+    GotNoteGrade(GradeNoteHit(relativeTime));
   }
 
   private void ReleaseNote(RhythmGameNote note) {
@@ -209,6 +221,7 @@ public class RhythmGameSession {
       remainingDuration = 0f;
     } else {
       PlayMistakeSound();
+      Results.RecordNoteGrade("Dropped");
     }
 
     float heldDuration = note.Duration - remainingDuration;
@@ -223,13 +236,14 @@ public class RhythmGameSession {
   }
 
   private void MissedNote(RhythmGameNote note) {
-    ShowNoteGrade("Miss");
+    GotNoteGrade("Missed");
     UpdateScore(MISS_NOTE_SCORE);
     PlayMistakeSound();
   }
 
   private void NoteNotFound(RhythmGameNoteType noteType) {
     UpdateScore(MISS_NOTE_SCORE);
+    Results.RecordNoteGrade("Missed");
     PlayMistakeSound();
   }
 
@@ -275,21 +289,22 @@ public class RhythmGameSession {
   }
 
   private string GradeNoteHit(float relativeTime) {
-    foreach (var (threshold, label) in NOTE_GRADES) {
+    foreach (var (threshold, label) in NOTE_GRADE_THRESHOLDS) {
       if (relativeTime <= threshold)
         return label;
     }
 
-    return "Miss";
+    return "Missed";
   }
 
   private void UpdateScore(float scoreChange) {
-    Score = Mathf.Max(0f, Score + scoreChange);
+    Results.Score = Mathf.Max(0f, Results.Score + scoreChange);
     int scoreDigits = Mathf.CeilToInt(Mathf.Log10((float)MaxPossibleScore));
-    View.UpdateScore((int)Score, scoreDigits);
+    View.UpdateScore((int)Results.Score, scoreDigits);
   }
 
-  private void ShowNoteGrade(string grade) {
+  private void GotNoteGrade(string grade) {
+    Results.RecordNoteGrade(grade);
     View.ShowNoteGrade(grade);
   }
 

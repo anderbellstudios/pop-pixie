@@ -44,6 +44,15 @@ public class PlaySong : MonoBehaviour {
     EventInstance.setPaused(false);
   }
 
+  public bool IsStopped => State == FMOD.Studio.PLAYBACK_STATE.STOPPED;
+
+  private FMOD.Studio.PLAYBACK_STATE State {
+    get {
+      EventInstance.getPlaybackState(out FMOD.Studio.PLAYBACK_STATE state);
+      return state;
+    }
+  }
+
   public static void Stop() {
     CurrentSongEventInstance?.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
     CurrentSongEventInstance?.release();
