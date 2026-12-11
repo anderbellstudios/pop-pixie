@@ -5,10 +5,12 @@ using UnityEngine;
 using UnityEngine.Events;
 
 public class RhythmGameResultsView : MonoBehaviour {
+  public GameObject MenuRoot;
   public GameObject TemplateGridEntry;
   public UnityEvent OnRetry;
   public UnityEvent OnContinue;
 
+  private bool Visible = false;
   private List<GameObject> GridEntries = new();
 
   void Start() {
@@ -17,8 +19,12 @@ public class RhythmGameResultsView : MonoBehaviour {
   }
 
   void Update() {
+    if (!Visible)
+      return;
+
     if (WrappedInput.GetButtonDown("Reload"))
       Retry();
+
     if (WrappedInput.GetButtonDown("Confirm"))
       Continue();
   }
@@ -35,17 +41,20 @@ public class RhythmGameResultsView : MonoBehaviour {
   }
 
   private void Show() {
-    gameObject.SetActive(true);
+    Visible = true;
+    MenuRoot.SetActive(true);
   }
 
   private void Hide() {
+    Visible = false;
+
     foreach (GameObject gridEntry in GridEntries) {
       Destroy(gridEntry);
     }
 
     GridEntries.Clear();
 
-    gameObject.SetActive(false);
+    MenuRoot.SetActive(false);
   }
 
   private void Retry() {
