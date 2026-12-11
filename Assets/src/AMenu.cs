@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -14,8 +15,11 @@ public abstract class AMenu : MonoBehaviour {
   public Button FirstSelected = null;
   public GameObject MenuRoot;
   public List<String> CloseMenuControls = new List<String>() { "Cancel" };
+  public UnityEvent OnOpen,
+    OnClose;
 
   private List<Button> _Buttons = new();
+  private ButtonPressHelper _ButtonPressHelper = new MultipleButtonPressHelper();
 
   private bool _Initialized,
     _Visible,
@@ -114,12 +118,14 @@ public abstract class AMenu : MonoBehaviour {
         Close();
       }
 
-      if (CloseMenuControls.Any(control => WrappedInput.GetButtonDown(control))) {
+      if (CloseMenuControls.Any(control => _ButtonPressHelper.GetButtonPress(control))) {
         if (_ParentMenu != null) {
           MenuSound.Current.Play();
         }
         _CloseNextFrame = true;
       }
+    } else {
+      _ButtonPressHelper.Clear();
     }
   }
 
@@ -134,6 +140,7 @@ public abstract class AMenu : MonoBehaviour {
     SetFocus(true);
 
     LocalOpen();
+    OnOpen.Invoke();
   }
 
   protected virtual void LocalOpen() { }
@@ -161,6 +168,7 @@ public abstract class AMenu : MonoBehaviour {
     }
 
     LocalClose();
+    OnClose.Invoke();
   }
 
   protected virtual void LocalClose() { }
