@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -33,9 +34,13 @@ public class RhythmGameSession {
   private RhythmGameSessionView View;
   private float MistakeSoundDebounce;
   private float MistakeSnapshotDuration;
+  private Action OnRestart,
+    OnQuit;
 
+  private ButtonPressHelper ButtonPressHelper = new MultipleButtonPressHelper();
   private LinearWindow<RhythmGameNote> PressableNotesWindow;
   private Dictionary<RhythmGameNoteType, RhythmGameNote> HeldNotes = new();
+  private bool Paused = false;
   private float Score = 0f;
   private int MaxPossibleScore;
   private int FMODPreviousTimelinePositionMS = -1;
@@ -50,7 +55,9 @@ public class RhythmGameSession {
     FMODUnity.StudioEventEmitter mistakeSnapshot,
     PlaySound mistakeSound,
     float mistakeSoundDebounce,
-    float mistakeSnapshotDuration
+    float mistakeSnapshotDuration,
+    Action onRestart,
+    Action onQuit
   ) {
     View = view;
     PlaySong = playSong;
@@ -58,6 +65,8 @@ public class RhythmGameSession {
     MistakeSound = mistakeSound;
     MistakeSoundDebounce = mistakeSoundDebounce;
     MistakeSnapshotDuration = mistakeSnapshotDuration;
+    OnRestart = onRestart;
+    OnQuit = onQuit;
 
     RhythmGameSongData songData = song.LoadData();
     MusicEventEmitter.EventReference = song.SongEvent;
@@ -79,30 +88,40 @@ public class RhythmGameSession {
   }
 
   public void Update() {
+    if (Paused) {
+      ButtonPressHelper.Clear();
+      return;
+    }
+
     PressableNotesWindow.Update(note =>
       note.RelativeTime(CurrentTime) <= MISS_THRESHOLD
       && note.RelativeTime(CurrentTime, end: true) >= -MISS_THRESHOLD
     );
 
-    if (WrappedInput.GetButtonDown("Rhythm Game Left")) {
+    if (ButtonPressHelper.GetButtonPress("Pause")) {
+      Pause();
+    }
+
+    if (ButtonPressHelper.GetButtonPress("Rhythm Game Left")) {
       HandleButtonDown(RhythmGameNoteType.Left);
     }
 
-    if (WrappedInput.GetButtonDown("Rhythm Game Down")) {
+    if (ButtonPressHelper.GetButtonPress("Rhythm Game Down")) {
       HandleButtonDown(RhythmGameNoteType.Down);
     }
 
-    if (WrappedInput.GetButtonDown("Rhythm Game Up")) {
+    if (ButtonPressHelper.GetButtonPress("Rhythm Game Up")) {
       HandleButtonDown(RhythmGameNoteType.Up);
     }
 
-    if (WrappedInput.GetButtonDown("Rhythm Game Right")) {
+    if (ButtonPressHelper.GetButtonPress("Rhythm Game Right")) {
       HandleButtonDown(RhythmGameNoteType.Right);
     }
 
     if (WrappedInput.GetButtonUp("Rhythm Game Left")) {
       HandleButtonUp(RhythmGameNoteType.Left);
     }
+
     if (WrappedInput.GetButtonUp("Rhythm Game Down")) {
       HandleButtonUp(RhythmGameNoteType.Down);
     }
@@ -118,6 +137,31 @@ public class RhythmGameSession {
 
   public void Destroy() {
     PlaySong.Stop();
+  }
+
+  /**
+   * Pause the song and display the pause menu. In addition, we pause the
+   * timeline-smoothing stopwatch so that notes remain at the same positions
+   * while the game is paused.
+   */
+  private void Pause() {
+    PlaySong.Pause();
+    View.Pause(onResume: Resume, onRestart: OnRestart, onQuit: OnQuit);
+    FMODTimelineLastUpdateStopwatch.Pause();
+    Paused = true;
+  }
+
+  /**
+   * Resume the song. We revert FMOD's timeline position to its last recorded
+   * value; if we don't do this prior to unpausing the song, the timeline
+   * position jumps unpredictably. We also don't unpause the stopwatch, meaning
+   * that notes remain stationary until FMOD provides an updated timeline
+   * position (which recreates the stopwatch).
+   */
+  private void Resume() {
+    MusicEventEmitter.EventInstance.setTimelinePosition(FMODPreviousTimelinePositionMS);
+    PlaySong.Unpause();
+    Paused = false;
   }
 
   private void HandleButtonDown(RhythmGameNoteType noteType) {
@@ -263,6 +307,7 @@ public class RhythmGameSession {
 
       FMODPreviousTimelinePositionMS = timelinePositionMS;
       FMODTimelineLastUpdateStopwatch = new Stopwatch.BaseTime();
+
       return timelinePositionMS / 1000f;
     }
   }

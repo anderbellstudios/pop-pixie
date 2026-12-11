@@ -11,7 +11,9 @@ public abstract class Stopwatch {
     protected override float CurrentTime() => global::PlayingTime.time;
   }
 
-  private float StartTime;
+  private float StartTime,
+    RelativePausedAt;
+  private bool Paused = false;
 
   public Stopwatch() {
     Reset();
@@ -19,9 +21,28 @@ public abstract class Stopwatch {
 
   public void Reset() {
     StartTime = CurrentTime();
+    Paused = false;
   }
 
-  public float Time() => CurrentTime() - StartTime;
+  public void Pause() {
+    RelativePausedAt = Time();
+    Paused = true;
+  }
+
+  public void Unpause() {
+    if (Paused) {
+      StartTime = CurrentTime() - RelativePausedAt;
+      Paused = false;
+    }
+  }
+
+  public float Time() {
+    if (Paused) {
+      return RelativePausedAt;
+    } else {
+      return CurrentTime() - StartTime;
+    }
+  }
 
   public float UnclampedProgress(float duration) => Time() / duration;
 

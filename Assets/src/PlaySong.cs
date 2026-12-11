@@ -36,6 +36,14 @@ public class PlaySong : MonoBehaviour {
     CurrentSongEventInstance = EventInstance;
   }
 
+  public void Pause() {
+    EventInstance.setPaused(true);
+  }
+
+  public void Unpause() {
+    EventInstance.setPaused(false);
+  }
+
   public static void Stop() {
     CurrentSongEventInstance?.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
     CurrentSongEventInstance?.release();

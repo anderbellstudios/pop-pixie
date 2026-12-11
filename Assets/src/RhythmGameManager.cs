@@ -1,36 +1,34 @@
 using UnityEngine;
 
 public class RhythmGameManager : MonoBehaviour {
-  public RhythmGameSong Song;
   public RhythmGameSessionView TemplateSessionView;
   public PlaySong PlaySong;
   public FMODUnity.StudioEventEmitter MistakeSnapshot;
   public PlaySound MistakeSound;
   public float MistakeSoundDebounce;
   public float MistakeSnapshotDuration;
+  public AMenu MainMenu;
 
+  private RhythmGameSong Song;
   private RhythmGameSessionView SessionView;
   private RhythmGameSession Session;
 
   void Start() {
     TemplateSessionView.gameObject.SetActive(false);
-    StartSongSession(Song);
   }
 
   void Update() {
-    if (Playing) {
+    if (Playing)
       Session.Update();
-
-      if (WrappedInput.GetButtonDown("Fire")) {
-        Debug.Log("Restart");
-        StartSongSession(Song);
-      }
-    }
   }
 
-  private void StartSongSession(RhythmGameSong song) {
+  public void StartSongSession(RhythmGameSong song) {
+    MainMenu.Close();
+
     if (Session != null)
       DestroySongSession();
+
+    Song = song;
 
     GameObject templateSessionViewGameObject = TemplateSessionView.gameObject;
     GameObject sessionViewGameObject = Instantiate(
@@ -48,13 +46,25 @@ public class RhythmGameManager : MonoBehaviour {
       mistakeSnapshot: MistakeSnapshot,
       mistakeSound: MistakeSound,
       mistakeSoundDebounce: MistakeSoundDebounce,
-      mistakeSnapshotDuration: MistakeSnapshotDuration
+      mistakeSnapshotDuration: MistakeSnapshotDuration,
+      onRestart: RestartSong,
+      onQuit: QuitSong
     );
+  }
+
+  private void RestartSong() {
+    StartSongSession(Song);
+  }
+
+  private void QuitSong() {
+    DestroySongSession();
+    MainMenu.Open();
   }
 
   private void DestroySongSession() {
     Session.Destroy();
     Session = null;
+    Song = null;
     Destroy(SessionView.gameObject);
   }
 
