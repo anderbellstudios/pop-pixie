@@ -5,9 +5,13 @@ using UnityEngine.UI;
 public class MenuButton : MonoBehaviour {
   public bool MenuSoundEnabled = true;
   public bool NavigationEnabled = true;
+
   [TextArea]
   public string Explanation;
-  public Button OverrideUp, OverrideDown, OverrideLeft, OverrideRight;
+  public Button OverrideUp,
+    OverrideDown,
+    OverrideLeft,
+    OverrideRight;
 
   public AMenu Menu { get; private set; }
 

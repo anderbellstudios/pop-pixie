@@ -4,13 +4,16 @@ using UnityEngine;
 using UnityEngine.Events;
 
 public class ElevatorRide : MonoBehaviour {
-  public PhaseScheduler StandardPhaseScheduler, FromShopPhaseScheduler;
+  public PhaseScheduler StandardPhaseScheduler;
+  public PhaseScheduler FromShopPhaseScheduler;
   public UnityEvent OnFinish;
 
   public void BeginRide() {
     CheckpointData.Reset();
 
-    PhaseScheduler scheduler = ElevatorData.ArrivedFromShop ? FromShopPhaseScheduler : StandardPhaseScheduler;
+    PhaseScheduler scheduler = ElevatorData.ArrivedFromShop
+      ? FromShopPhaseScheduler
+      : StandardPhaseScheduler;
 
     if (scheduler == null) {
       OnFinish.Invoke();

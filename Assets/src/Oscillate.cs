@@ -8,7 +8,9 @@ public class Oscillate : MonoBehaviour {
   public float BaseScale;
   public float OscillationSpeed;
   public float OscillationScale;
-  public bool XAxis = true, YAxis = true, IncreaseOnly = false;
+  public bool XAxis = true;
+  public bool YAxis = true;
+  public bool IncreaseOnly = false;
 
   private float Offset;
 
@@ -32,10 +34,6 @@ public class Oscillate : MonoBehaviour {
   }
 
   private void UpdateScale(float scale) {
-    Transform.localScale = new Vector3(
-      XAxis ? scale : 1f,
-      YAxis ? scale : 1f,
-      1f
-    );
+    Transform.localScale = new Vector3(XAxis ? scale : 1f, YAxis ? scale : 1f, 1f);
   }
 }

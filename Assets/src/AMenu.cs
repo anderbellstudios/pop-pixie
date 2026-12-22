@@ -3,31 +3,37 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public abstract class AMenu : MonoBehaviour {
-  public bool StartsVisible, StartsInFocus, HideWhenNestedMenuOpen;
+  public bool StartsVisible,
+    StartsInFocus,
+    HideWhenNestedMenuOpen;
   public Vector2Int NavigationSteps = Vector2Int.up;
   public Button FirstSelected = null;
   public GameObject MenuRoot;
   public List<String> CloseMenuControls = new List<String>() { "Cancel" };
+  public UnityEvent OnOpen,
+    OnClose;
 
   private List<Button> _Buttons = new();
+  private ButtonPressHelper _ButtonPressHelper = new MultipleButtonPressHelper();
 
-  private bool _Initialized, _Visible, _InFocus, _CloseNextFrame;
+  private bool _Initialized,
+    _Visible,
+    _InFocus,
+    _CloseNextFrame;
   private AMenu _ParentMenu = null;
   private Button LastClickedButton;
 
-  protected List<Button> GetActiveButtons()
-    => _Buttons.Where(b => b != null && b.enabled && b.gameObject.activeInHierarchy).ToList();
+  protected List<Button> GetActiveButtons() =>
+    _Buttons.Where(b => b != null && b.enabled && b.gameObject.activeInHierarchy).ToList();
 
   void Start() {
     if (RegisterButtonsAutomatically()) {
-      Array.ForEach(
-        MenuRoot.GetComponentsInChildren<Button>(true),
-        RegisterButton
-      );
+      Array.ForEach(MenuRoot.GetComponentsInChildren<Button>(true), RegisterButton);
     }
 
     LocalStart();
@@ -88,14 +94,10 @@ public abstract class AMenu : MonoBehaviour {
 
       button.navigation = new Navigation {
         mode = Navigation.Mode.Explicit,
-        selectOnUp = menuButton.OverrideUp ??
-          getRelativeButton(i, -NavigationSteps.y),
-        selectOnDown = menuButton.OverrideDown ??
-          getRelativeButton(i, NavigationSteps.y),
-        selectOnLeft = menuButton.OverrideLeft ??
-          getRelativeButton(i, -NavigationSteps.x),
-        selectOnRight = menuButton.OverrideRight ??
-          getRelativeButton(i, NavigationSteps.x)
+        selectOnUp = menuButton.OverrideUp ?? getRelativeButton(i, -NavigationSteps.y),
+        selectOnDown = menuButton.OverrideDown ?? getRelativeButton(i, NavigationSteps.y),
+        selectOnLeft = menuButton.OverrideLeft ?? getRelativeButton(i, -NavigationSteps.x),
+        selectOnRight = menuButton.OverrideRight ?? getRelativeButton(i, NavigationSteps.x),
       };
     }
   }
@@ -117,12 +119,14 @@ public abstract class AMenu : MonoBehaviour {
         Close();
       }
 
-      if (CloseMenuControls.Any(control => WrappedInput.GetButtonDown(control))) {
+      if (CloseMenuControls.Any(control => _ButtonPressHelper.GetButtonPress(control))) {
         if (_ParentMenu != null) {
           MenuSound.Current.Play();
         }
         _CloseNextFrame = true;
       }
+    } else {
+      _ButtonPressHelper.Clear();
     }
   }
 
@@ -137,6 +141,7 @@ public abstract class AMenu : MonoBehaviour {
     SetFocus(true);
 
     LocalOpen();
+    OnOpen.Invoke();
   }
 
   protected virtual void LocalOpen() { }
@@ -164,6 +169,7 @@ public abstract class AMenu : MonoBehaviour {
     }
 
     LocalClose();
+    OnClose.Invoke();
   }
 
   protected virtual void LocalClose() { }
@@ -208,13 +214,17 @@ public abstract class AMenu : MonoBehaviour {
 
   void GainedFocus() {
     LocalGainedFocus();
-    Button selectedButton = LastClickedButton ?? FirstSelected ?? GetActiveButtons().FirstOrDefault();
+    Button selectedButton =
+      LastClickedButton ?? FirstSelected ?? GetActiveButtons().FirstOrDefault();
     selectedButton?.Select();
     selectedButton?.OnSelect(null);
   }
 
   protected virtual void LocalGainedFocus() { }
 
-  void LostFocus() { LocalLostFocus(); }
+  void LostFocus() {
+    LocalLostFocus();
+  }
+
   protected virtual void LocalLostFocus() { }
 }

@@ -1,5 +1,10 @@
 public class ElevatorData {
-  private enum ArrivedFromType { Level, Shop, Load };
+  private enum ArrivedFromType {
+    Level,
+    Shop,
+    Load,
+  };
+
   private static ArrivedFromType ArrivedFrom = ArrivedFromType.Level;
 
   public static bool ArrivedFromLevel => ArrivedFrom == ArrivedFromType.Level;
