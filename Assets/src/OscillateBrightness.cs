@@ -8,10 +8,12 @@ public class OscillateBrightness : MonoBehaviour {
   public SpriteRenderer SpriteRenderer;
   public AnimationCurve AnimationCurve;
 
-  public float MinSpeed,
-    MaxSpeed;
-  private float Offset,
-    Speed;
+  public float MinSpeed;
+  public float MaxSpeed;
+  public bool RandomOffset = true;
+
+  private float Offset;
+  private float Speed;
   private Color InitialColor;
 
   public void SetColor(Color color) {
@@ -22,7 +24,7 @@ public class OscillateBrightness : MonoBehaviour {
   }
 
   void Awake() {
-    Offset = Random.Range(0, 1);
+    Offset = RandomOffset ? Random.Range(0f, 1f) : 0f;
     Speed = Random.Range(MinSpeed, MaxSpeed);
     InitialColor = (Color)(Image?.color ?? SpriteRenderer?.color);
   }
