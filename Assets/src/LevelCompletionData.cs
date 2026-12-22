@@ -16,22 +16,12 @@ public class LevelCompletionData {
   }
 
   public static int LevelCompleted {
-    get {
-      return (int)GameData.Current.Fetch("level-completed", orSetEqualTo: 0);
-    }
-
-    private set {
-      GameData.Current.Set("level-completed", value);
-    }
+    get { return (int)GameData.Current.Fetch("level-completed", orSetEqualTo: 0); }
+    private set { GameData.Current.Set("level-completed", value); }
   }
 
   public static bool PlayElevatorRide {
-    get {
-      return (bool)GameData.Current.Fetch("play-elevator-ride", orSetEqualTo: true);
-    }
-
-    private set {
-      GameData.Current.Set("play-elevator-ride", value);
-    }
+    get { return (bool)GameData.Current.Fetch("play-elevator-ride", orSetEqualTo: true); }
+    private set { GameData.Current.Set("play-elevator-ride", value); }
   }
 }

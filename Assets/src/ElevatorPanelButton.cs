@@ -1,27 +1,28 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class ElevatorPanelButton : MonoBehaviour {
   public string Level;
   public int LevelIndex = -1;
-  public Color
-    AccessibleColor,
-    AccessibleSelectedColor,
-    InaccessibleColor,
-    InaccessibleSelectedColor,
-    NextColor,
-    NextSelectedColor;
+  public Color AccessibleColor;
+  public Color AccessibleSelectedColor;
+  public Color InaccessibleColor;
+  public Color InaccessibleSelectedColor;
+  public Color NextColor;
+  public Color NextSelectedColor;
   public Image MetalImage;
   public Oscillate OscillateSize;
   public OscillateBrightness OscillateBrightness;
   public ElevatorEvents ElevatorEvents;
-  public UnityEvent OnInaccessible, TemporaryOnNoPreviousLevels;
+  public UnityEvent OnInaccessible;
+  public UnityEvent TemporaryOnNoPreviousLevels;
 
-  private bool Accessible, Next;
+  private bool Accessible;
+  private bool Next;
 
   void Start() {
     Accessible = LevelIndex > -1 && LevelIndex <= LevelCompletionData.LevelCompleted + 1;
