@@ -14,7 +14,7 @@ concurrency:
 jobs:
   test:
     name: 'Test'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-8vcpu-ubuntu-2604
     if: ${{ github.ref == 'refs/heads/develop' || !contains(github.event.pull_request.body, '#no-test') }}
     strategy:
       fail-fast: false
@@ -117,7 +117,7 @@ jobs:
 
   percy:
     name: 'Percy'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-8vcpu-ubuntu-2604
     needs: test
     if: ${{ github.ref == 'refs/heads/develop' || !contains(github.event.pull_request.body, '#no-percy') }}
 
