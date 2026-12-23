@@ -33,7 +33,7 @@ public class OscillateBrightness : MonoBehaviour {
     if (TestMode.Enabled)
       return;
 
-    float t = (Time.time + Offset) * Speed;
+    float t = (Time.time * Speed) + Offset;
     float v = AnimationCurve.Evaluate(t % 1);
 
     Color color = new Color(
