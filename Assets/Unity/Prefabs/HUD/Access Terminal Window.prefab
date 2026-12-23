@@ -36,8 +36,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 67.57258, y: 210.2258}
-  m_SizeDelta: {x: 1066.1451, y: 653.2016}
+  m_AnchoredPosition: {x: 40.645195, y: 126.451614}
+  m_SizeDelta: {x: 641.2903, y: 392.90323}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &217582559114575236
 CanvasRenderer:
@@ -466,8 +466,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 225.24193, y: 82.58871}
-  m_SizeDelta: {x: 45.048386, y: 45.048386}
+  m_AnchoredPosition: {x: 135.48387, y: 49.677444}
+  m_SizeDelta: {x: 27.096773, y: 27.096775}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &4816354999721292645
 MonoBehaviour:
@@ -578,8 +578,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 585.629, y: -262.78226}
-  m_SizeDelta: {x: 127.63709, y: 240.25807}
+  m_AnchoredPosition: {x: 352.25812, y: -158.06456}
+  m_SizeDelta: {x: 76.77419, y: 144.51613}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &309825741640069357
 CanvasRenderer:
@@ -684,8 +684,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 150.16151, y: 82.58871}
-  m_SizeDelta: {x: 45.048386, y: 45.048386}
+  m_AnchoredPosition: {x: 90.32264, y: 49.677444}
+  m_SizeDelta: {x: 27.096773, y: 27.096775}
   m_Pivot: {x: 0, y: 0}
 --- !u!1 &7063896295160493657
 GameObject:
@@ -722,8 +722,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 803.3627, y: -187.70161}
-  m_SizeDelta: {x: 195.20967, y: 172.68549}
+  m_AnchoredPosition: {x: 483.22595, y: -112.903336}
+  m_SizeDelta: {x: 117.41935, y: 103.870964}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &7454099712418523860
 CanvasRenderer:
@@ -853,8 +853,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Image: {fileID: 6373922032933333743}
   SpriteRenderer: {fileID: 0}
-  MinSpeed: 1
-  MaxSpeed: 1
+  AnimationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.5
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  MinSpeed: 0.15
+  MaxSpeed: 0.15
+  RandomOffset: 1
 --- !u!1 &7641370901221824493
 GameObject:
   m_ObjectHideFlags: 0

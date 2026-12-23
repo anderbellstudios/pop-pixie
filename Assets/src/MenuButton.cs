@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MenuButton : MonoBehaviour {
   public bool MenuSoundEnabled = true;
@@ -7,6 +8,10 @@ public class MenuButton : MonoBehaviour {
 
   [TextArea]
   public string Explanation;
+  public Button OverrideUp,
+    OverrideDown,
+    OverrideLeft,
+    OverrideRight;
 
   public AMenu Menu { get; private set; }
 

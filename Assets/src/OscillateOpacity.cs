@@ -6,15 +6,25 @@ using UnityEngine.UI;
 public class OscillateOpacity : MonoBehaviour {
   public Image Image;
   public SpriteRenderer SpriteRenderer;
+  public AnimationCurve AnimationCurve;
 
-  public float MinSpeed,
-    MaxSpeed;
-  private float Offset,
-    Speed;
+  public float MinSpeed;
+  public float MaxSpeed;
+  public bool RandomOffset = true;
+
+  private float Offset;
+  private float Speed;
   private Color InitialColor;
 
+  public void SetColor(Color color) {
+    InitialColor = color;
+
+    if (!this.enabled || TestMode.Enabled)
+      UpdateColor(color);
+  }
+
   void Start() {
-    Offset = Random.Range(0, Mathf.PI * 2);
+    Offset = RandomOffset ? Random.Range(0f, 1f) : 0f;
     Speed = Random.Range(MinSpeed, MaxSpeed);
     InitialColor = (Color)(Image?.color ?? SpriteRenderer?.color);
   }
@@ -23,15 +33,15 @@ public class OscillateOpacity : MonoBehaviour {
     if (TestMode.Enabled)
       return;
 
-    float t = (Time.time + Offset) * Speed;
+    float t = (Time.time * Speed) + Offset;
+    float v = AnimationCurve.Evaluate(t % 1);
 
-    Color color = new Color(
-      InitialColor.r,
-      InitialColor.g,
-      InitialColor.b,
-      (Mathf.Sin(t) + 1f) / 2f
-    );
+    Color color = new Color(InitialColor.r, InitialColor.g, InitialColor.b, v);
 
+    UpdateColor(color);
+  }
+
+  private void UpdateColor(Color color) {
     if (Image) {
       Image.color = color;
     }
