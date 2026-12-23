@@ -19,7 +19,8 @@ public class ElevatorMenuTest : ABaseTest {
     yield return TakePercyScreenshot("Elevator.Dialogue");
     yield return AdvanceDialogue();
     yield return TakePercyScreenshot("Elevator");
-    ClickByText("Continue");
+    yield return new WaitForSeconds(0.5f);
+    yield return ClickByText("Continue");
     yield return TakePercyScreenshot("Elevator.Panel");
   }
 }
