@@ -19,7 +19,7 @@ on:
 jobs:
   build:
     name: Build ${{ inputs.target_platform }}
-    runs-on: blacksmith-32vcpu-ubuntu-2604
+    runs-on: ubuntu-latest
     outputs:
       artifact_name: ${{ steps.output_artifact_name.outputs.artifact_name }}
 

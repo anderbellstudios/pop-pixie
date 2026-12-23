@@ -14,7 +14,7 @@ concurrency:
 jobs:
   prepare:
     name: 'Prepare'
-    runs-on: blacksmith-8vcpu-ubuntu-2604
+    runs-on: ubuntu-latest
     if: ${{ github.ref == 'refs/heads/develop' || contains(github.event.pull_request.body, '#build') }}
     steps:
       - id: initial_scene
