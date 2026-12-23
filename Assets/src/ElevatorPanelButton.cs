@@ -22,6 +22,7 @@ public class ElevatorPanelButton : MonoBehaviour {
   public OscillateOpacity OscillateGlow;
   public ElevatorEvents ElevatorEvents;
   public UnityEvent OnInaccessible;
+  public UnityEvent OnSkipped;
   public UnityEvent TemporaryOnNoPreviousLevels;
 
   private bool Accessible;
@@ -50,6 +51,8 @@ public class ElevatorPanelButton : MonoBehaviour {
       ElevatorEvents.PickLevel(Level);
     } else if (Accessible) {
       TemporaryOnNoPreviousLevels.Invoke();
+    } else if (Skipped) {
+      OnSkipped.Invoke();
     } else {
       OnInaccessible.Invoke();
     }

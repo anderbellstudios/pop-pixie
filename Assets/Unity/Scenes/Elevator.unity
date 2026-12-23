@@ -200,13 +200,38 @@ PrefabInstance:
       objectReference: {fileID: 829235696}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -227,6 +252,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -257,6 +287,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -777,6 +812,59 @@ MonoBehaviour:
   OnClose:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &302883975
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 302883976}
+  - component: {fileID: 302883977}
+  m_Layer: 5
+  m_Name: Skipped floor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &302883976
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 302883975}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1983330310}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &302883977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 302883975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7727b069980dd49ae9b565c589d8275c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  EnqueueIfBusy: 0
+  CaptionLine:
+    Text: That floor ain't part of the mission.
+    VoiceLineKey: 
+    Duration: 4
+    IgnorePause: 0
+    DialogueMusicFadeBehaviour:
+      EnterBehaviour: 1
+      ExitBehaviour: 0
 --- !u!1 &320090507
 GameObject:
   m_ObjectHideFlags: 0
@@ -1663,13 +1751,38 @@ PrefabInstance:
       objectReference: {fileID: 829235696}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -1690,6 +1803,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -1720,6 +1838,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -2770,13 +2893,38 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -2797,6 +2945,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -2827,6 +2980,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -3074,13 +3232,38 @@ PrefabInstance:
       objectReference: {fileID: 829235696}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -3101,6 +3284,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -3131,6 +3319,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -3676,13 +3869,38 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -3703,6 +3921,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -3733,6 +3956,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -4165,13 +4393,38 @@ PrefabInstance:
       objectReference: {fileID: 829235696}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -4192,6 +4445,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -4222,6 +4480,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -4394,13 +4657,38 @@ PrefabInstance:
       objectReference: {fileID: 829235696}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -4421,6 +4709,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -4451,6 +4744,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -4618,13 +4916,38 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -4645,6 +4968,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -4675,6 +5003,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -4868,7 +5201,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnqueueIfBusy: 0
   CaptionLine:
-    Text: I'd better focus on my mission for now
+    Text: I'd better focus on my mission for now.
     VoiceLineKey: 
     Duration: 4
     IgnorePause: 0
@@ -4900,13 +5233,38 @@ PrefabInstance:
       objectReference: {fileID: 829235696}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -4927,6 +5285,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -4957,6 +5320,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -5161,13 +5529,38 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -5188,6 +5581,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -5218,6 +5616,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -5395,13 +5798,38 @@ PrefabInstance:
       objectReference: {fileID: 829235696}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -5422,6 +5850,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -5452,6 +5885,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -6132,13 +6570,38 @@ PrefabInstance:
       objectReference: {fileID: 829235696}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -6159,6 +6622,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -6189,6 +6657,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -6432,13 +6905,38 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -6459,6 +6957,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -6489,6 +6992,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -6878,13 +7386,38 @@ PrefabInstance:
       objectReference: {fileID: 829235696}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -6905,6 +7438,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -6935,6 +7473,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -7109,13 +7652,38 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -7136,6 +7704,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -7166,6 +7739,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -7332,13 +7910,38 @@ PrefabInstance:
       objectReference: {fileID: 829235696}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -7359,6 +7962,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -7389,6 +7997,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -7616,13 +8229,38 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -7643,6 +8281,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -7673,6 +8316,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -7839,13 +8487,38 @@ PrefabInstance:
       objectReference: {fileID: 829235696}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -7866,6 +8539,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -7896,6 +8574,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -8217,13 +8900,38 @@ PrefabInstance:
       objectReference: {fileID: 829235696}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -8244,6 +8952,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -8274,6 +8987,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -8460,6 +9178,7 @@ RectTransform:
   - {fileID: 869097426}
   - {fileID: 1242040904}
   - {fileID: 1497375822}
+  - {fileID: 302883976}
   m_Father: {fileID: 298146901}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -8721,13 +9440,38 @@ PrefabInstance:
       objectReference: {fileID: 829235696}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 302883977}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Perform
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -8748,6 +9492,11 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInaccessible.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Perform
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayCaptionLine, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
@@ -8778,6 +9527,11 @@ PrefabInstance:
         type: 3}
       propertyPath: TemporaryOnNoPreviousLevels.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayCaptionLine, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
+        type: 3}
+      propertyPath: OnSkipped.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 368075593415606126, guid: f1001227dddc94d5bbe35dd69aab094c,
         type: 3}
