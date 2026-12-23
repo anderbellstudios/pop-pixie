@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -35,6 +36,16 @@ public class RhythmGameNotesView : MonoBehaviour {
 
     float secondsPerBeat = 60f / song.BeatsPerMinute;
     NoteSpeed = PixelsBetweenEachBeat / secondsPerBeat;
+
+    AsyncTimer.BaseTime.SetInterval(
+      () => {
+        EnhancedDataCollection.LogIfEnabled(() =>
+          $"Visible notes at {CurrentTime}: {String.Join(", ", VisibleNotes.Select(note => $"({note.TempIndex}, {YPositionForNote(note)})"))}"
+        );
+      },
+      0.25f,
+      bindToGameObject: gameObject
+    );
   }
 
   void Update() {
@@ -96,6 +107,7 @@ public class RhythmGameNotesView : MonoBehaviour {
   }
 
   private void SpawnNote(RhythmGameNote note) {
+    EnhancedDataCollection.LogIfEnabled(() => $"Spawned note {note.TempIndex} at {CurrentTime}");
     Transform target = TargetForNoteType(note.Type);
     float spawnX = transform.InverseTransformPoint(target.position).x;
 
@@ -114,6 +126,9 @@ public class RhythmGameNotesView : MonoBehaviour {
 
   private void DespawnNote(RhythmGameNote note) {
     if (NoteSprites.ContainsKey(note)) {
+      EnhancedDataCollection.LogIfEnabled(() =>
+        $"Despawned note {note.TempIndex} at {CurrentTime}"
+      );
       Destroy(NoteSprites[note].gameObject);
       NoteSprites.Remove(note);
     }
