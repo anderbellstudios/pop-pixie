@@ -14,7 +14,7 @@ concurrency:
 jobs:
   test:
     name: 'Test'
-    runs-on: blacksmith-8vcpu-ubuntu-2604
+    runs-on: blacksmith-32vcpu-ubuntu-2604
     if: ${{ github.ref == 'refs/heads/develop' || !contains(github.event.pull_request.body, '#no-test') }}
     strategy:
       fail-fast: false
