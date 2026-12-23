@@ -34,6 +34,17 @@ public class RhythmGameSongParser {
 
     RhythmGameSongParser parser = new(ticksPerBeat: midi.TicksPerQuarterNote);
     midi.Tracks[trackIndex].MidiEvents.ForEach(parser.ParseMidiEvent);
+
+    EnhancedDataCollection.LogIfEnabled(() => {
+      string debugData = $"Parsed {parser.Notes.Count} notes:";
+
+      foreach (RhythmGameNote note in parser.Notes) {
+        debugData += $" ({note.TempIndex}, {note.Type}, {note.Time}, {note.Duration})";
+      }
+
+      return debugData;
+    });
+
     return parser.GetSong();
   }
 
@@ -88,6 +99,7 @@ public class RhythmGameSongParser {
     Notes.Add(
       new()
       {
+        TempIndex = Notes.Count,
         Type = type,
         Time = time,
         Duration = duration,

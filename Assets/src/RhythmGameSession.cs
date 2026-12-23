@@ -211,6 +211,9 @@ public class RhythmGameSession {
     float relativeTime = Mathf.Abs(note.RelativeTime(CurrentTime));
     UpdateScore(ScoreNoteHit(relativeTime));
     GotNoteGrade(GradeNoteHit(relativeTime));
+    EnhancedDataCollection.LogIfEnabled(() =>
+      $"Hit note {note.TempIndex} at {CurrentTime} with relative time {note.RelativeTime(CurrentTime)}"
+    );
   }
 
   private void ReleaseNote(RhythmGameNote note) {

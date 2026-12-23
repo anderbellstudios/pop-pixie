@@ -6,6 +6,8 @@ public enum RhythmGameNoteType {
 };
 
 public class RhythmGameNote {
+  // TODO: Remove before merging
+  public int TempIndex;
   public RhythmGameNoteType Type;
   public float Time;
   public float Duration = 0f;
