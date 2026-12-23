@@ -12,7 +12,7 @@ on: workflow_call
 
 jobs:
   s3:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-8vcpu-ubuntu-2604
 
     steps:
       - name: Download Windows build
