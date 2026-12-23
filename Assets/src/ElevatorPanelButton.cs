@@ -8,6 +8,7 @@ using UnityEngine.UI;
 public class ElevatorPanelButton : MonoBehaviour {
   public string Level;
   public int LevelIndex = -1;
+  public int SkipAfterLevelIndex = -1;
   public Color AccessibleColor;
   public Color AccessibleSelectedColor;
   public Color InaccessibleColor;
@@ -15,6 +16,7 @@ public class ElevatorPanelButton : MonoBehaviour {
   public Color NextColor;
   public Color NextSelectedColor;
   public Image MetalImage;
+  public Image CrossImage;
   public Oscillate OscillateSize;
   public OscillateBrightness OscillateOutline;
   public OscillateOpacity OscillateGlow;
@@ -23,11 +25,22 @@ public class ElevatorPanelButton : MonoBehaviour {
   public UnityEvent TemporaryOnNoPreviousLevels;
 
   private bool Accessible;
+  private bool Skipped;
   private bool Next;
 
   void Start() {
-    Accessible = LevelIndex > -1 && LevelIndex <= 6 + 1;
-    Next = LevelIndex > -1 && LevelIndex == 6 + 1;
+    bool playable = LevelIndex > -1;
+    bool skippable = SkipAfterLevelIndex > -1;
+
+    if (playable == skippable) {
+      Debug.LogError("All floors must be playable XOR skippable");
+    }
+
+    int nextLevelIndex = LevelCompletionData.LevelCompleted + 1;
+    Accessible = playable && LevelIndex <= nextLevelIndex;
+    Skipped = skippable && SkipAfterLevelIndex < nextLevelIndex;
+    Next = LevelIndex == nextLevelIndex;
+
     UpdateState();
     SelectionChangeListener.AddListener((current, previous) => UpdateState(), gameObject);
   }
@@ -47,6 +60,8 @@ public class ElevatorPanelButton : MonoBehaviour {
 
     float metalBrightness = Accessible ? 1f : 0.85f;
     MetalImage.color = new Color(metalBrightness, metalBrightness, metalBrightness, 1f);
+
+    CrossImage.enabled = Skipped;
 
     bool glowEnabled = !selected && Accessible;
     OscillateOutline.enabled = glowEnabled;
