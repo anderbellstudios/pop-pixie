@@ -15,14 +15,11 @@ on:
       commit_hash:
         required: true
         type: string
-      fast:
-        required: true
-        type: boolean
 
 jobs:
   build:
     name: Build ${{ inputs.target_platform }}
-    runs-on: ${{ inputs.fast && 'blacksmith-16vcpu-ubuntu-2604' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     outputs:
       artifact_name: ${{ steps.output_artifact_name.outputs.artifact_name }}
 

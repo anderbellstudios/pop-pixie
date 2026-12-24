@@ -25,7 +25,6 @@ jobs:
           PR_DESCRIPTION: ${{ github.event.pull_request.body }}
     outputs:
       initial_scene: ${{ steps.initial_scene.outputs.initial_scene }}
-      fast: ${{ github.ref != 'refs/heads/develop' && contains(github.event.pull_request.body, '#fast') }}
 
   windows_build:
     name: 'Build for Windows'
@@ -36,7 +35,6 @@ jobs:
       initial_scene: ${{ needs.prepare.outputs.initial_scene }}
       branch_name: ${{ github.head_ref || github.ref_name }}
       commit_hash: ${{ github.event.pull_request.head.sha || github.sha }}
-      fast: ${{ needs.prepare.outputs.fast == 'true' }}
 
   macos_build:
     name: 'Build for macOS'
@@ -47,7 +45,6 @@ jobs:
       initial_scene: ${{ needs.prepare.outputs.initial_scene }}
       branch_name: ${{ github.head_ref || github.ref_name }}
       commit_hash: ${{ github.event.pull_request.head.sha || github.sha }}
-      fast: ${{ needs.prepare.outputs.fast == 'true' }}
 
   steam:
     name: 'Upload to Steam'

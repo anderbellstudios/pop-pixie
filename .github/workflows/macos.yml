@@ -28,9 +28,6 @@ on:
       commit_hash:
         required: true
         type: string
-      fast:
-        required: true
-        type: boolean
 
 jobs:
   build:
@@ -41,7 +38,6 @@ jobs:
       initial_scene: ${{ inputs.initial_scene }}
       branch_name: ${{ inputs.branch_name }}
       commit_hash: ${{ inputs.commit_hash }}
-      fast: ${{ inputs.fast }}
     secrets: inherit
 
   package_macos:
