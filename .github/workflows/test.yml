@@ -14,7 +14,7 @@ concurrency:
 jobs:
   test:
     name: 'Test'
-    runs-on: ${{ github.ref != 'refs/heads/develop' && github.event.pull_request.draft == false && 'blacksmith-16vcpu-ubuntu-2604' || 'ubuntu-latest' }}
+    runs-on: ${{ github.ref == 'refs/heads/develop' || !contains(github.event.pull_request.body, '#fast') && 'ubuntu-latest' || 'blacksmith-16vcpu-ubuntu-2604' }}
     if: ${{ github.ref == 'refs/heads/develop' || !contains(github.event.pull_request.body, '#no-test') }}
     strategy:
       fail-fast: false

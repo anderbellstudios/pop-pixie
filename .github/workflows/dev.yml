@@ -35,6 +35,7 @@ jobs:
       initial_scene: ${{ needs.prepare.outputs.initial_scene }}
       branch_name: ${{ github.head_ref || github.ref_name }}
       commit_hash: ${{ github.event.pull_request.head.sha || github.sha }}
+      fast: ${{ github.ref != 'refs/heads/develop' && contains(github.event.pull_request.body, '#fast') }}
 
   macos_build:
     name: 'Build for macOS'
@@ -45,6 +46,7 @@ jobs:
       initial_scene: ${{ needs.prepare.outputs.initial_scene }}
       branch_name: ${{ github.head_ref || github.ref_name }}
       commit_hash: ${{ github.event.pull_request.head.sha || github.sha }}
+      fast: ${{ github.ref != 'refs/heads/develop' && contains(github.event.pull_request.body, '#fast') }}
 
   steam:
     name: 'Upload to Steam'
